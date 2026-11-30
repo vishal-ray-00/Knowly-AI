@@ -7,3 +7,12 @@ export const getErrorMessage = (error, fallback = "Something went wrong") => {
     if (error?.response) return fallback;
     return error?.message || fallback;
 };
+
+// For errors thrown by fetch-based code (not axios)
+export const getFetchErrorMessage = (error, fallback = "Something went wrong") => {
+    if (error?.status) return error.message || fallback;
+    if (error instanceof TypeError) {
+        return "Could not reach the server. Check your connection.";
+    }
+    return error?.message || fallback;
+};
