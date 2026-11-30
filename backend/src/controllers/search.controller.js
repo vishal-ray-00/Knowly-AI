@@ -1,18 +1,10 @@
-import { z } from "zod";
 import { findOwnedDocument } from "../services/document.service.js";
 import { searchChunks } from "../services/search.service.js";
-
-const searchSchema = z.object({
-    question: z
-        .string()
-        .trim()
-        .min(3, "Question is too short")
-        .max(500, "Question is too long (max 500 characters)"),
-});
+import { questionSchema } from "../schemas/question.schema.js";
 
 export const searchDocument = async (req, res) => {
     try {
-        const parsed = searchSchema.safeParse(req.body ?? {});
+        const parsed = questionSchema.safeParse(req.body ?? {});
         if (!parsed.success) {
             return res.status(400).json({
                 success: false,
