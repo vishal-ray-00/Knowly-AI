@@ -1,17 +1,26 @@
 import Button from "../ui/Button";
-import StatusBadge from "./StatusBadge";
+import ChatWindow from "./ChatWindow";
 import { formatDate, pluralize } from "../../utils/format.util";
+import { useEffect } from "react";
 
 export default function DocumentPanel({ document }) {
+    useEffect(() => {
+        // `document` here is the prop (our document), so use window.document for the page
+        const previous = window.document.title;
+        window.document.title = `${document.title} · Knowly`;
+        return () => {
+            window.document.title = previous;
+        };
+    }, [document.title]);
+
     return (
-        <div className="flex h-full flex-col p-6 sm:p-10">
-            <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex h-full flex-col">
+            <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-8">
                 <div className="min-w-0">
-                    <StatusBadge status={document.status} />
-                    <h2 className="mt-4 break-words font-serif text-3xl tracking-[-0.02em] sm:text-4xl">
+                    <h2 className="truncate font-serif text-2xl tracking-[-0.02em] sm:text-3xl">
                         {document.title}
                     </h2>
-                    <p className="mt-2 text-muted">
+                    <p className="mt-0.5 text-sm text-muted">
                         {pluralize(document.pageCount, "page")} ·{" "}
                         {pluralize(document.chunkCount, "passage")} · Uploaded{" "}
                         {formatDate(document.createdAt)}
@@ -24,17 +33,14 @@ export default function DocumentPanel({ document }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         variant="light"
+                        className="!px-4 !py-2"
                     >
                         Open PDF
                     </Button>
                 )}
-            </div>
+            </header>
 
-            <div className="mt-8 grid flex-1 place-items-center rounded-[28px] border border-dashed border-lilac-200 bg-lilac-50 p-8 text-center">
-                <p className="max-w-sm text-muted">
-                    The chat for this document will appear here.
-                </p>
-            </div>
+            <ChatWindow documentId={document._id} fileUrl={document.fileUrl} />
         </div>
     );
 }

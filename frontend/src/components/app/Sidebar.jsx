@@ -8,7 +8,7 @@ function Skeleton() {
     return (
         <div className="space-y-2" aria-hidden="true">
             {[0, 1, 2].map((i) => (
-                <div key={i} className="h-14 animate-pulse rounded-2xl bg-lilac-100" />
+                <div key={i} className="h-14 animate-pulse rounded-2xl bg-lilac-100  motion-reduce:animate-none" />
             ))}
         </div>
     );

@@ -8,6 +8,7 @@ import Logo from "../components/ui/Logo";
 import Sidebar from "../components/app/Sidebar";
 import UploadModal from "../components/app/UploadModal";
 import DocumentPanel from "../components/app/DocumentPanel";
+import ErrorBoundary from "../components/app/ErrorBoundary";
 
 export default function Dashboard() {
     const { user, logout } = useAuth();
@@ -91,9 +92,11 @@ export default function Dashboard() {
                 </div>
             )}
 
-            <main className="min-h-0 flex-1 overflow-y-auto rounded-[28px] border border-line bg-white bg-[radial-gradient(60%_50%_at_100%_0%,#f1eafc_0%,transparent_70%)]">
+            <main className="min-h-0 flex-1 overflow-hidden rounded-[28px] border border-line bg-white bg-[radial-gradient(60%_50%_at_100%_0%,#f1eafc_0%,transparent_70%)]">
                 {selected ? (
-                    <DocumentPanel document={selected} />
+                    <ErrorBoundary key={selected._id}>
+                        <DocumentPanel document={selected} />
+                    </ErrorBoundary>
                 ) : (
                     <div className="grid h-full place-items-center px-6">
                         <div className="max-w-md text-center">
