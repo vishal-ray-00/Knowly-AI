@@ -4,25 +4,42 @@
     --font-sans: "Inter", system-ui, sans-serif;
     --font-serif: "Source Serif 4", Georgia, serif;
 
-    --color-page: #fdfcf9;
-    --color-ink: #121014;
-    --color-muted: #5f5b66;
-    --color-line: #ece8f3;
-    --color-brand: #8b3fe6;
-    --color-brand-mid: #190636;
-    --color-night: #1d0f3b;
-    --color-lilac-50: #f7f3fd;
-    --color-lilac-100: #efe8fb;
-    --color-lilac-200: #e2d6f8;
+    --color-page: #fafcff;
+    --color-ink: #0d1424;
+    --color-muted: #5b6578;
+    --color-line: #e3e9f5;
+    --color-field: #f1f4fa;
+    --color-field-soft: #f6f8fc;
 
-    /* aliases so the earlier auth page and dashboard keep working until restyled */
+    --color-brand: #2159e0;
+    --color-brand-mid: #2d6cf0;
+    --color-night: #0b1d45;
+    --color-night-soft: #15398f;
+    --color-bubble-ink: #1e3a8a;
+
+    --color-tint-50: #f3f7ff;
+    --color-tint-100: #e6eeff;
+    --color-tint-200: #cfdcff;
+
+    /* aliases so the older auth page and dashboard classes keep working */
     --color-paper: var(--color-page);
     --color-surface: #ffffff;
     --color-accent: var(--color-brand);
-    --color-accent-hover: #7b30d4;
+    --color-accent-hover: #1a4bc4;
 }
 
 @layer base {
+    :root {
+        --grain-glow-1: #9ec8ff;
+        --grain-glow-2: #c3e5ff;
+        --grain-glow-3: #7b9eff;
+        --grain-from: #4f8dfa;
+        --grain-via: #2457d6;
+        --grain-to: #12318f;
+        --wash-sky: 178 206 255;
+        --wash-ice: 196 230 255;
+        --wash-indigo: 118 150 250;
+    }
     html {
         scroll-behavior: smooth;
     }
@@ -35,14 +52,45 @@
 }
 
 @layer components {
+    .hero-backdrop {
+        background:
+            radial-gradient(36% 28% at 50% 24%, rgb(255 255 255 / 0.95) 0%, transparent 100%),
+            radial-gradient(60% 52% at 8% 0%, rgb(var(--wash-sky) / 0.85) 0%, transparent 72%),
+            radial-gradient(52% 48% at 94% 2%, rgb(var(--wash-ice) / 0.9) 0%, transparent 70%),
+            radial-gradient(34% 40% at 0% 46%, rgb(var(--wash-indigo) / 0.22) 0%, transparent 75%);
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 100%);
+    }
+    .hero-backdrop::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0.4;
+        background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .caret::after {
+        content: "";
+        display: inline-block;
+        width: 2px;
+        height: 1em;
+        margin-left: 2px;
+        vertical-align: -0.12em;
+        background: currentColor;
+        animation: blink 1s steps(1) infinite;
+    }
     .grain-frame {
         position: relative;
         isolation: isolate;
         background:
-            radial-gradient(120% 80% at 0% 0%, #b48cf0 0%, transparent 55%),
-            radial-gradient(90% 70% at 100% 0%, #e3a6e0 0%, transparent 60%),
-            radial-gradient(100% 90% at 0% 100%, #8fa0f2 0%, transparent 55%),
-            linear-gradient(160deg, #9a62ea 0%, #6a2fd0 55%, #4b1fa8 100%);
+            radial-gradient(120% 80% at 0% 0%, var(--grain-glow-1) 0%, transparent 55%),
+            radial-gradient(90% 70% at 100% 0%, var(--grain-glow-2) 0%, transparent 60%),
+            radial-gradient(100% 90% at 0% 100%, var(--grain-glow-3) 0%, transparent 55%),
+            linear-gradient(
+                160deg,
+                var(--grain-from) 0%,
+                var(--grain-via) 55%,
+                var(--grain-to) 100%
+            );
     }
     .grain-frame::after {
         content: "";
@@ -62,10 +110,10 @@
         border-radius: 9999px;
         background: radial-gradient(
             circle at 30% 25%,
-            #e7b8f5 0%,
-            #a56af0 35%,
-            #6a2fd8 65%,
-            #4a1ca8 100%
+            #d6ebff 0%,
+            #74a8ff 35%,
+            #2f66ea 65%,
+            #17399b 100%
         );
     }
 }
@@ -88,12 +136,77 @@
         width: 100%;
     }
 }
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+}
+@keyframes pulse-ring {
+    from {
+        box-shadow: 0 0 0 0 rgb(33 89 224 / 0.45);
+    }
+    to {
+        box-shadow: 0 0 0 12px rgb(33 89 224 / 0);
+    }
+}
 .rise {
     animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+.float {
+    animation: float 6s ease-in-out infinite;
+}
+.marquee-track {
+    animation: marquee 34s linear infinite;
+}
+.marquee-track:hover {
+    animation-play-state: paused;
+}
+.pulse-ring {
+    animation: pulse-ring 1.8s ease-out infinite;
+}
+.reveal {
+    opacity: 0;
+}
+.reveal.is-visible {
+    opacity: 1;
+    animation: reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: var(--delay, 0ms);
+}
 
 @media (prefers-reduced-motion: reduce) {
-    .rise {
+    .rise,
+    .float,
+    .marquee-track,
+    .pulse-ring,
+    .caret::after {
+        animation: none;
+    }
+    .reveal,
+    .reveal.is-visible {
+        opacity: 1;
         animation: none;
     }
     html {

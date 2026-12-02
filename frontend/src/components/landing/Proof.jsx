@@ -33,7 +33,7 @@ function TextCard({ children }) {
 
 export default function Proof() {
   return (
-    <section className="bg-[radial-gradient(70%_50%_at_50%_0%,#f1eafc_0%,transparent_70%)] py-20">
+    <section className="bg-[radial-gradient(70%_50%_at_50%_0%,#e9f0ff_0%,transparent_70%)] py-20">
       <div className="mx-auto max-w-[1800px] px-4 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="font-serif text-[42px] leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-[72px]">

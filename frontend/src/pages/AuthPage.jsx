@@ -7,7 +7,7 @@ import Button from "../components/ui/Button";
 import Logo from "../components/ui/Logo";
 
 const inputClass =
-    "w-full rounded-full border border-transparent bg-[#f2f1f3] px-5 py-3.5 text-[15px] text-ink outline-none transition-all placeholder:text-muted focus:border-line focus:bg-white focus:ring-2 focus:ring-brand/50";
+    "w-full rounded-full border border-transparent bg-field px-5 py-3.5 text-[15px] text-ink outline-none transition-all placeholder:text-muted focus:border-line focus:bg-white focus:ring-2 focus:ring-brand/50";
 
 export default function AuthPage({ mode }) {
     const isLogin = mode === "login";
@@ -52,7 +52,7 @@ export default function AuthPage({ mode }) {
                             <Bubble side="ai" delay={1000}>
                                 Either party may end the agreement with 30 days'
                                 written notice.
-                                <span className="ml-2 inline-flex rounded-full bg-lilac-100 px-2.5 py-0.5 text-sm font-medium text-brand">
+                                <span className="ml-2 inline-flex rounded-full bg-tint-100 px-2.5 py-0.5 text-sm font-medium text-brand">
                                     p. 6
                                 </span>
                             </Bubble>

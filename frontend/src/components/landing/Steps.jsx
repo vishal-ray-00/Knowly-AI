@@ -12,7 +12,7 @@ function UploadPanel() {
   return (
     <Panel>
       <div className="rounded-3xl border border-line p-4 sm:p-5">
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-[#f2f1f3]">
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-field">
           <PlusIcon />
         </span>
         <p className="mt-5 font-medium">Add a document</p>
@@ -20,7 +20,7 @@ function UploadPanel() {
           Drop a PDF here, or browse your files.
         </p>
       </div>
-      <div className="rounded-3xl border border-brand/50 bg-lilac-100 p-4 sm:p-5">
+      <div className="rounded-3xl border border-brand/50 bg-tint-100 p-4 sm:p-5">
         <span className="grid h-9 w-9 place-items-center rounded-full bg-brand text-white">
           <DocIcon />
         </span>
@@ -46,7 +46,7 @@ function IndexPanel() {
           key={title}
           className="flex items-center gap-3 rounded-3xl border border-line p-3 sm:gap-4 sm:p-4"
         >
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-lilac-100 text-brand">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-tint-100 text-brand">
             <CheckIcon />
           </span>
           <div className="min-w-0 flex-1">
@@ -57,7 +57,7 @@ function IndexPanel() {
             className={`rounded-full px-3 py-1 text-xs font-medium ${
               status === "Done"
                 ? "bg-emerald-50 text-emerald-700"
-                : "bg-lilac-100 text-brand"
+                : "bg-tint-100 text-brand"
             }`}
           >
             {status}
@@ -74,7 +74,7 @@ function AskPanel() {
       <div className="rounded-full border border-line px-4 py-2.5 text-sm text-muted">
         Ask a question about this document
       </div>
-      <div className="rounded-3xl bg-[#f8f7f9] p-4">
+      <div className="rounded-3xl bg-field-soft p-4">
         <p className="text-xs uppercase tracking-wide text-muted">Answer</p>
         <p className="mt-2 font-serif text-base leading-snug sm:text-lg">
           Four conditions must hold at once: mutual exclusion, hold and wait, no
@@ -93,7 +93,7 @@ const steps = [
   {
     title: "Upload a PDF",
     text: "Drop in lecture notes, a paper, a contract or a manual. PDFs need selectable text; scanned images aren't supported yet.",
-    tone: "bg-lilac-100 text-ink",
+    tone: "bg-tint-100 text-ink",
     pill: "border-ink/15",
     panel: <UploadPanel />,
   },

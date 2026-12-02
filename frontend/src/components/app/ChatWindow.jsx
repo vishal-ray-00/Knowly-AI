@@ -15,9 +15,9 @@ const SUGGESTIONS = [
 function LoadingSkeleton() {
     return (
         <div className="space-y-4" aria-hidden="true">
-            <div className="ml-auto h-12 w-2/3 animate-pulse rounded-[24px] bg-lilac-100" />
-            <div className="h-28 w-4/5 animate-pulse rounded-[24px] bg-lilac-100/70" />
-            <div className="ml-auto h-12 w-1/2 animate-pulse rounded-[24px] bg-lilac-100" />
+            <div className="ml-auto h-12 w-2/3 animate-pulse rounded-[24px] bg-tint-100" />
+            <div className="h-28 w-4/5 animate-pulse rounded-[24px] bg-tint-100/70" />
+            <div className="ml-auto h-12 w-1/2 animate-pulse rounded-[24px] bg-tint-100" />
         </div>
     );
 }
@@ -159,7 +159,7 @@ export default function ChatWindow({ documentId, fileUrl }) {
                                         <button
                                             key={suggestion}
                                             onClick={() => sendQuestion(suggestion)}
-                                            className="rounded-full border border-line bg-white px-4 py-2 text-sm transition-colors hover:border-brand/50 hover:bg-lilac-50"
+                                            className="rounded-full border border-line bg-white px-4 py-2 text-sm transition-colors hover:border-brand/50 hover:bg-tint-50"
                                         >
                                             {suggestion}
                                         </button>

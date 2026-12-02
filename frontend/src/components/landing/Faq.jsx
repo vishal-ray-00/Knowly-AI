@@ -41,7 +41,7 @@ export default function Faq() {
         <h2 className="font-serif text-[42px] leading-[1.02] tracking-[-0.03em] sm:text-6xl">
           Frequently asked questions
         </h2>
-        <div className="mt-8 rounded-[32px] bg-lilac-100 p-8">
+        <div className="mt-8 rounded-[32px] bg-tint-100 p-8">
           <h3 className="font-serif text-3xl tracking-tight">
             Still have questions?
           </h3>
@@ -62,7 +62,7 @@ export default function Faq() {
         {faqs.map(([q, a], i) => (
           <div
             key={q}
-            className="rounded-[28px] bg-[#f2f1f3] px-6 py-5 sm:px-8"
+            className="rounded-[28px] bg-field px-6 py-5 sm:px-8"
           >
             <button
               onClick={() => setOpen(open === i ? -1 : i)}

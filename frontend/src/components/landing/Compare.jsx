@@ -54,8 +54,8 @@ function Column({ title, items, dark }) {
     <div
       className={`rounded-[36px] p-8 ${
         dark
-          ? "bg-gradient-to-br from-[#2e1363] to-night text-white"
-          : "bg-lilac-50"
+          ? "bg-gradient-to-br from-night-soft to-night text-white"
+          : "bg-tint-50"
       }`}
     >
       <h3 className={`text-xl font-medium ${dark ? "mb-8" : "mb-8 pt-1"}`}>
@@ -93,7 +93,7 @@ export default function Compare() {
       </h2>
 
       <div className="mt-12 grid gap-4 lg:grid-cols-3">
-        <div className="rounded-[36px] bg-gradient-to-br from-[#2e1363] to-night p-8 text-white">
+        <div className="rounded-[36px] bg-gradient-to-br from-night-soft to-night p-8 text-white">
           <Logo size="sm" className="mb-8 block" />
           <ul>
             {rows.map(([text], i) => (

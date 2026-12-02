@@ -1,5 +1,5 @@
 const styles = {
-    processing: "bg-lilac-100 text-brand",
+    processing: "bg-tint-100 text-brand",
     ready: "bg-emerald-50 text-emerald-700",
     failed: "bg-red-50 text-red-600",
 };

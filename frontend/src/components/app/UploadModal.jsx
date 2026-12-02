@@ -89,7 +89,7 @@ export default function UploadModal({ onClose, onUpload }) {
                 className="absolute inset-0 bg-night/40 backdrop-blur-sm"
             />
 
-            <div className="rise grain-frame relative w-full max-w-lg rounded-[32px] p-2.5 pt-[60px] shadow-[0_24px_80px_rgba(40,10,100,0.35)]">
+            <div className="rise grain-frame relative w-full max-w-lg rounded-[32px] p-2.5 pt-[60px] shadow-[0_24px_80px_rgba(10,30,100,0.35)]">
                 <span
                     id="upload-title"
                     className="absolute left-6 top-5 text-lg font-medium text-white"
@@ -110,7 +110,7 @@ export default function UploadModal({ onClose, onUpload }) {
                     {uploading && file ? (
                         <div>
                             <div className="flex items-center gap-3">
-                                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-lilac-100 text-brand">
+                                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-tint-100 text-brand">
                                     <DocIcon />
                                 </span>
                                 <div className="min-w-0 flex-1">
@@ -120,7 +120,7 @@ export default function UploadModal({ onClose, onUpload }) {
                                     </p>
                                 </div>
                             </div>
-                            <div className="mt-5 h-2 overflow-hidden rounded-full bg-lilac-100">
+                            <div className="mt-5 h-2 overflow-hidden rounded-full bg-tint-100">
                                 <div
                                     className="h-full rounded-full bg-brand transition-all duration-300"
                                     style={{ width: `${progress}%` }}
@@ -141,8 +141,8 @@ export default function UploadModal({ onClose, onUpload }) {
                                 onDrop={handleDrop}
                                 className={`flex w-full flex-col items-center gap-3 rounded-3xl border-2 border-dashed px-6 py-12 text-center transition-colors ${
                                     dragging
-                                        ? "border-brand bg-lilac-100"
-                                        : "border-lilac-200 bg-lilac-50 hover:border-brand/60"
+                                        ? "border-brand bg-tint-100"
+                                        : "border-tint-200 bg-tint-50 hover:border-brand/60"
                                 }`}
                             >
                                 <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-brand">

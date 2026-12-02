@@ -8,7 +8,7 @@ function Skeleton() {
     return (
         <div className="space-y-2" aria-hidden="true">
             {[0, 1, 2].map((i) => (
-                <div key={i} className="h-14 animate-pulse rounded-2xl bg-lilac-100  motion-reduce:animate-none" />
+                <div key={i} className="h-14 animate-pulse rounded-2xl bg-tint-100  motion-reduce:animate-none" />
             ))}
         </div>
     );
@@ -59,7 +59,7 @@ export default function Sidebar({
                             </button>
                         </div>
                     ) : documents.length === 0 ? (
-                        <div className="rounded-2xl border border-dashed border-lilac-200 bg-lilac-50 p-5 text-sm text-muted">
+                        <div className="rounded-2xl border border-dashed border-tint-200 bg-tint-50 p-5 text-sm text-muted">
                             <DocIcon className="mb-3 text-brand" />
                             No documents yet. Upload a PDF to get started.
                         </div>
@@ -79,8 +79,8 @@ export default function Sidebar({
                 </div>
             </div>
 
-            <div className="m-3 flex items-center gap-3 rounded-2xl bg-lilac-50 p-3">
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-lilac-100 font-medium text-brand">
+            <div className="m-3 flex items-center gap-3 rounded-2xl bg-tint-50 p-3">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-tint-100 font-medium text-brand">
                     {user.name.charAt(0).toUpperCase()}
                 </span>
                 <div className="min-w-0 flex-1">

@@ -19,7 +19,7 @@ const tabs = [
 
 function MockWindow({ view }) {
   return (
-    <div className="flex h-full overflow-hidden rounded-[28px] bg-white text-ink shadow-[0_20px_60px_rgba(40,10,100,0.25)]">
+    <div className="flex h-full overflow-hidden rounded-[28px] bg-white text-ink shadow-[0_20px_60px_rgba(10,30,100,0.25)]">
       <aside className="hidden w-52 shrink-0 border-r border-line p-5 md:block">
         <Logo size="sm" />
         <p className="mt-8 text-xs font-medium uppercase tracking-wide text-muted">
@@ -31,7 +31,7 @@ function MockWindow({ view }) {
               <li
                 key={name}
                 className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm ${
-                  i === 0 ? "bg-lilac-100 font-medium" : "text-muted"
+                  i === 0 ? "bg-tint-100 font-medium" : "text-muted"
                 }`}
               >
                 <DocIcon width={16} height={16} />
@@ -50,21 +50,21 @@ function MockWindow({ view }) {
 
         <div className="mt-3 flex gap-2 text-xs sm:text-sm">
           <span
-            className={`rounded-full px-3 py-1.5 font-medium ${view === 0 ? "bg-brand text-white" : "bg-[#f2f1f3]"}`}
+            className={`rounded-full px-3 py-1.5 font-medium ${view === 0 ? "bg-brand text-white" : "bg-field"}`}
           >
             Chat
           </span>
           <span
-            className={`rounded-full px-3 py-1.5 font-medium ${view === 1 ? "bg-brand text-white" : "bg-[#f2f1f3]"}`}
+            className={`rounded-full px-3 py-1.5 font-medium ${view === 1 ? "bg-brand text-white" : "bg-field"}`}
           >
             Sources
           </span>
-          <span className="rounded-full bg-[#f2f1f3] px-3 py-1.5 font-medium">
+          <span className="rounded-full bg-field px-3 py-1.5 font-medium">
             Settings
           </span>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2 rounded-2xl bg-lilac-100 p-3 text-xs sm:grid-cols-4 sm:text-sm">
+        <div className="mt-3 grid grid-cols-2 gap-2 rounded-2xl bg-tint-100 p-3 text-xs sm:grid-cols-4 sm:text-sm">
           {[
             ["Status", "Ready"],
             ["Pages", "42"],
@@ -80,7 +80,7 @@ function MockWindow({ view }) {
 
         {view === 0 ? (
           <div className="mt-3 space-y-2">
-            <div className="rounded-2xl bg-[#f8f7f9] p-3">
+            <div className="rounded-2xl bg-field-soft p-3">
               <p className="text-xs uppercase tracking-wide text-muted">
                 Question
               </p>
@@ -88,7 +88,7 @@ function MockWindow({ view }) {
                 What are the conditions for deadlock?
               </p>
             </div>
-            <div className="rounded-2xl bg-[#f8f7f9] p-3">
+            <div className="rounded-2xl bg-field-soft p-3">
               <p className="text-xs uppercase tracking-wide text-muted">
                 Answer
               </p>
@@ -97,10 +97,10 @@ function MockWindow({ view }) {
                 wait, no preemption, and circular wait.
               </p>
               <div className="mt-3 flex gap-2 text-xs font-medium text-brand">
-                <span className="rounded-full bg-lilac-100 px-2.5 py-1">
+                <span className="rounded-full bg-tint-100 px-2.5 py-1">
                   p. 14
                 </span>
-                <span className="rounded-full bg-lilac-100 px-2.5 py-1">
+                <span className="rounded-full bg-tint-100 px-2.5 py-1">
                   p. 15
                 </span>
               </div>
@@ -118,8 +118,8 @@ function MockWindow({ view }) {
                 "The four necessary conditions are mutual exclusion, hold and wait, no preemption, and circular wait.",
               ],
             ].map(([page, text]) => (
-              <div key={page} className="rounded-2xl bg-[#f8f7f9] p-3">
-                <span className="rounded-full bg-lilac-100 px-2.5 py-1 text-xs font-medium text-brand">
+              <div key={page} className="rounded-2xl bg-field-soft p-3">
+                <span className="rounded-full bg-tint-100 px-2.5 py-1 text-xs font-medium text-brand">
                   {page}
                 </span>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">
@@ -140,7 +140,7 @@ export default function Features() {
   return (
     <section
       id="features"
-      className="scroll-mt-24 bg-[radial-gradient(60%_50%_at_100%_0%,#efe6fb_0%,transparent_70%)] py-12 sm:py-16"
+      className="scroll-mt-24 bg-[radial-gradient(60%_50%_at_100%_0%,#e9f0ff_0%,transparent_70%)] py-12 sm:py-16"
     >
       <div className="mx-auto max-w-[1800px] px-4 sm:px-8">
         <h2 className="max-w-[18ch] font-serif text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.02] tracking-[-0.03em]">

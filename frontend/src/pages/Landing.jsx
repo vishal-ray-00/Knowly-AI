@@ -1,6 +1,8 @@
 import Navbar from "../components/landing/Navbar";
+import HeroBackdrop from "../components/landing/HeroBackdrop";
 import Hero from "../components/landing/Hero";
-import Features from "../components/landing/Features";
+import TrustStrip from "../components/landing/TrustStrip";
+import Bento from "../components/landing/Bento";
 import Steps from "../components/landing/Steps";
 import Compare from "../components/landing/Compare";
 import Proof from "../components/landing/Proof";
@@ -10,11 +12,13 @@ import FloatingCta from "../components/landing/FloatingCta";
 
 export default function Landing() {
     return (
-        <div className="bg-page">
+        <div className="relative isolate bg-page">
+            <HeroBackdrop />
             <Navbar />
             <main>
                 <Hero />
-                <Features />
+                <TrustStrip />
+                <Bento />
                 <Steps />
                 <Compare />
                 <Proof />

@@ -43,7 +43,7 @@ function UserMenu({ user, onLogout }) {
         aria-controls="user-menu"
         className="flex items-center gap-1.5 rounded-full border border-line bg-white py-1 pl-1 pr-3 transition-shadow hover:shadow-md"
       >
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-lilac-100 font-medium text-brand">
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-tint-100 font-medium text-brand">
           {user.name.charAt(0).toUpperCase()}
         </span>
         <ChevronIcon
@@ -57,7 +57,7 @@ function UserMenu({ user, onLogout }) {
         <div
           id="user-menu"
           role="menu"
-          className="rise absolute right-0 top-full mt-2 w-64 rounded-2xl border border-line bg-white p-2 shadow-[0_16px_48px_rgba(70,30,140,0.15)]"
+          className="rise absolute right-0 top-full mt-2 w-64 rounded-2xl border border-line bg-white p-2 shadow-[0_16px_48px_rgba(30,70,170,0.15)]"
         >
           <div className="px-3 py-2.5">
             <p className="truncate font-medium">{user.name}</p>
@@ -68,7 +68,7 @@ function UserMenu({ user, onLogout }) {
             to="/app"
             role="menuitem"
             onClick={() => setOpen(false)}
-            className="block rounded-xl px-3 py-2.5 text-[15px] transition-colors hover:bg-lilac-50"
+            className="block rounded-xl px-3 py-2.5 text-[15px] transition-colors hover:bg-tint-50"
           >
             Dashboard
           </Link>
@@ -78,7 +78,7 @@ function UserMenu({ user, onLogout }) {
               setOpen(false);
               onLogout();
             }}
-            className="block w-full rounded-xl px-3 py-2.5 text-left text-[15px] transition-colors hover:bg-lilac-50"
+            className="block w-full rounded-xl px-3 py-2.5 text-left text-[15px] transition-colors hover:bg-tint-50"
           >
             Log out
           </button>
@@ -111,7 +111,7 @@ export default function Navbar() {
       <nav
         className={`mx-auto max-w-[1800px] rounded-[24px] px-3 py-2 transition-all duration-300 sm:px-8 ${
           scrolled || open
-            ? "bg-white/70 shadow-[0_8px_32px_rgba(70,30,140,0.10)] backdrop-blur-xl"
+            ? "bg-white/70 shadow-[0_8px_32px_rgba(30,70,170,0.10)] backdrop-blur-xl"
             : "bg-transparent"
         }`}
       >

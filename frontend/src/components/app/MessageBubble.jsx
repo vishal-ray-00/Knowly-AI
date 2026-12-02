@@ -18,7 +18,7 @@ const markdownComponents = {
     h2: ({ children }) => <h3 className="mb-1 mt-4 font-serif text-xl">{children}</h3>,
     h3: ({ children }) => <h3 className="mb-1 mt-4 font-serif text-lg">{children}</h3>,
     blockquote: ({ children }) => (
-        <blockquote className="my-2 border-l-2 border-lilac-200 pl-4 text-muted">
+        <blockquote className="my-2 border-l-2 border-tint-200 pl-4 text-muted">
             {children}
         </blockquote>
     ),
@@ -43,7 +43,7 @@ const markdownComponents = {
         </pre>
     ),
     code: ({ children }) => (
-        <code className="rounded bg-lilac-100 px-1.5 py-0.5 text-[0.9em]">{children}</code>
+        <code className="rounded bg-tint-100 px-1.5 py-0.5 text-[0.9em]">{children}</code>
     ),
 };
 
@@ -64,7 +64,7 @@ function TypingDots() {
 function UserBubble({ message }) {
     return (
         <div className="flex justify-end">
-            <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-[24px] rounded-br-md bg-lilac-100 px-5 py-3 text-[15px] leading-relaxed text-[#3b2a63]">
+            <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-[24px] rounded-br-md bg-tint-100 px-5 py-3 text-[15px] leading-relaxed text-bubble-ink">
                 {message.content}
             </p>
         </div>
@@ -111,7 +111,7 @@ function AssistantBubble({ message, fileUrl }) {
     return (
         <div className="flex items-start gap-3">
             <span className="orb mt-1 h-8 w-8 shrink-0" aria-hidden="true" />
-            <div className="min-w-0 max-w-[92%] rounded-[24px] rounded-tl-md border border-line bg-white px-5 py-4 shadow-[0_8px_28px_rgba(70,30,140,0.08)]">
+            <div className="min-w-0 max-w-[92%] rounded-[24px] rounded-tl-md border border-line bg-white px-5 py-4 shadow-[0_8px_28px_rgba(30,70,170,0.08)]">
                 <CitationContext.Provider value={context}>
                     {message.content ? (
                         <div className="break-words text-[15px] leading-relaxed">

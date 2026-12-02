@@ -13,7 +13,7 @@ export default function App() {
         toastOptions={{
           style: {
             borderRadius: "9999px",
-            background: "#121014",
+            background: "#0d1424",
             color: "#ffffff",
             fontSize: "14px",
           },

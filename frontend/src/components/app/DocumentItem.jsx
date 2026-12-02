@@ -26,7 +26,7 @@ export default function DocumentItem({ doc, selected, onSelect, onDelete }) {
     return (
         <li
             className={`group rounded-2xl transition-colors ${
-                selected ? "bg-lilac-100" : "hover:bg-lilac-50"
+                selected ? "bg-tint-100" : "hover:bg-tint-50"
             }`}
         >
             <div className="flex items-start gap-1 p-1.5">

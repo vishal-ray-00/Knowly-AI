@@ -31,3 +31,6 @@ export const TrashIcon = make(
 );
 export const UploadIcon = make("M12 16V4M7 9l5-5 5 5M4 20h16");
 export const ArrowUpIcon = make("M12 19V5M6 11l6-6 6 6");
+export const LockIcon = make("M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z");
+export const ArrowRightIcon = make("M5 12h14M13 6l6 6-6 6");
+export const SearchIcon = make("M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.5-4.5");

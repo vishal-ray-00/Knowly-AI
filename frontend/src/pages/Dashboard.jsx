@@ -92,7 +92,7 @@ export default function Dashboard() {
                 </div>
             )}
 
-            <main className="min-h-0 flex-1 overflow-hidden rounded-[28px] border border-line bg-white bg-[radial-gradient(60%_50%_at_100%_0%,#f1eafc_0%,transparent_70%)]">
+            <main className="min-h-0 flex-1 overflow-hidden rounded-[28px] border border-line bg-white bg-[radial-gradient(60%_50%_at_100%_0%,#e9f0ff_0%,transparent_70%)]">
                 {selected ? (
                     <ErrorBoundary key={selected._id}>
                         <DocumentPanel document={selected} />

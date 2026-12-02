@@ -29,7 +29,7 @@ export default function SourcePanel({ numbers, label, fileUrl }) {
                         className={`rounded-full border px-3 py-1 text-xs transition-colors ${
                             active === number
                                 ? "border-brand bg-brand text-white"
-                                : "border-line bg-white hover:border-brand/50 hover:bg-lilac-50"
+                                : "border-line bg-white hover:border-brand/50 hover:bg-tint-50"
                         }`}
                     >
                         <span className="font-semibold">{number}</span> · Page{" "}
@@ -44,7 +44,7 @@ export default function SourcePanel({ numbers, label, fileUrl }) {
                     id={idFor(active)}
                     role="region"
                     aria-label={`Source ${active}, page ${activeSource.pageNumber}`}
-                    className="rise mt-3 rounded-2xl bg-lilac-50 p-4"
+                    className="rise mt-3 rounded-2xl bg-tint-50 p-4"
                 >
                     <div className="flex items-center justify-between gap-3">
                         <p className="text-sm font-medium">

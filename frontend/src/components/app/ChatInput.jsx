@@ -56,7 +56,7 @@ export default function ChatInput({
           event.preventDefault();
           submit();
         }}
-        className="flex items-end gap-1 rounded-[28px] border border-line bg-white p-1.5 shadow-[0_8px_28px_rgba(70,30,140,0.08)] focus-within:ring-2 focus-within:ring-brand/40"
+        className="flex items-end gap-1 rounded-[28px] border border-line bg-white p-1.5 shadow-[0_8px_28px_rgba(30,70,170,0.08)] focus-within:ring-2 focus-within:ring-brand/40"
       >
         <textarea
           ref={ref}
