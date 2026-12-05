@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import useChat from "../../hooks/useChat";
 import MessageBubble from "./MessageBubble";
 import ChatInput from "./ChatInput";
 import { ChevronIcon, XIcon } from "../ui/Icons";
+import { getChatUsage } from "../../api/usage.api";
 
 const NEAR_BOTTOM_PX = 80;
 
@@ -27,6 +28,19 @@ export default function ChatWindow({ documentId, fileUrl }) {
     const [draft, setDraft] = useState("");
     const [showJump, setShowJump] = useState(false);
     const [confirmingClear, setConfirmingClear] = useState(false);
+    const [usage, setUsage] = useState(null);
+
+    const refreshUsage = useCallback(async () => {
+        try{
+            setUsage(await getChatUsage());
+        } catch {
+
+        } 
+    }, []);
+
+    useEffect(() => {
+        refreshUsage();
+    }, [refreshUsage]);
 
     const scrollRef = useRef(null);
     const stickRef = useRef(true); // follow new content while the user is at the bottom
@@ -209,8 +223,18 @@ export default function ChatWindow({ documentId, fileUrl }) {
                         onStop={chat.stop}
                         streaming={chat.streaming}
                     />
-
                     <div className="mt-2 flex items-center justify-between gap-4 text-xs text-muted">
+                        {usage && (
+                            <p
+                                className={`mb-1 ${usage.remaining <= 2 ? "text-amber-600" : ""}`}
+                                title={`Resets at ${new Date(usage.resetsAt).toLocaleTimeString([], {
+                                    hour: "numeric",
+                                    minute: "2-digit",
+                                })} your time`}
+                            >
+                                {usage.remaining} of {usage.limit} questions left today
+                            </p>
+                        )}
                         <p>
                             Answers come only from this document and may still contain
                             mistakes. Check the cited pages.

@@ -5,17 +5,18 @@ import { uploadpdfFile } from "../middleware/upload.middleware.js";
 import { searchDocument } from "../controllers/search.controller.js";
 import { chatWithDocument } from "../controllers/chat.controller.js";
 import { getMessages, clearMessages } from "../controllers/history.controller.js";
+import { uploadLimiter, chatLimiter } from "../middleware/limits.middleware.js";
 
 const router = Router();
 
 router.use(protect);
 
-router.post("/upload", uploadpdfFile, uploadDocument);
+router.post("/upload", uploadLimiter, uploadpdfFile, uploadDocument);
 router.get("/",getDocuments);
 router.get("/:id", getDocument);
 router.post("/:id/search", searchDocument);
 router.delete("/:id", deleteDocument);
-router.post("/:id/chat", chatWithDocument);
+router.post("/:id/chat", chatLimiter, chatWithDocument);
 router.get("/:id/messages", getMessages);
 router.delete("/:id/messages", clearMessages);
 

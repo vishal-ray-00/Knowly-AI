@@ -4,6 +4,7 @@ import { searchChunks } from "../services/search.service.js";
 import { getOrCreateChat, loadHistory, saveTurn,toClientMessage, } from "../services/chat.service.js";
 import { NOT_FOUND_MESSAGE, buildMessages, buildSearchQuery, } from "../services/prompt.service.js";
 import { streamAnswer } from "../services/llm.service.js";
+import { consumeChatBudget } from "../services/usage.service.js";
 
 const parsedMinScore = Number.parseFloat(process.env.SEARCH_MIN_SCORE);
 const MIN_SCORE = Number.isFinite(parsedMinScore) ? parsedMinScore : 0.77;
@@ -26,7 +27,7 @@ const send = (res, event) => {
 
 export const chatWithDocument = async (req, res) => {
     const askedAt = new Date();
-    let chat, history, question, passages;
+    let chat, history, question, passages, answerable;
 
     // PHASE 1: everything that can still fail with a normal HTTP status
     try {
@@ -66,6 +67,27 @@ export const chatWithDocument = async (req, res) => {
         console.log(
             `[chat] search "${searchQuery.slice(0, 70)}" -> top score ${(passages[0]?.score ?? 0).toFixed(3)} (minimum ${MIN_SCORE})`
         );
+        answerable = (passages[0]?.score ?? 0) >= MIN_SCORE;
+
+        if (answerable) {
+            // Only real model calls cost budget: "not found" answers from the gate are free
+            const budget = await consumeChatBudget(req.user._id);
+
+            if (!budget.ok) {
+                const retryAfter = Math.max(1, Math.ceil((budget.resetsAt - Date.now()) / 1000));
+                res.set("Retry-After", String(retryAfter));
+
+                return res.status(429).json({
+                    success: false,
+                    code: budget.reason === "user" ? "DAILY_LIMIT" : "BUDGET_EXHAUSTED",
+                    message:
+                        budget.reason === "user"
+                            ? `You've used all ${budget.limit} questions for today. They reset at midnight UTC.`
+                            : "Knowly has reached its free daily limit for AI answers. Please try again tomorrow.",
+                    resetsAt: budget.resetsAt,
+                });
+            }
+        }
     } catch (error) {
         console.error("Chat setup error:", error);
         const status = error.userMessage ? 503 : 500;
@@ -88,7 +110,6 @@ export const chatWithDocument = async (req, res) => {
         if (!res.writableEnded && !res.destroyed) res.write(": keepalive\n\n");
     }, HEARTBEAT_MS);
 
-    const answerable = (passages[0]?.score ?? 0) >= MIN_SCORE;
     let answer = "";
     let status = "complete";
     let failure = null;

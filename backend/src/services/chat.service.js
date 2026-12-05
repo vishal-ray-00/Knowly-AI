@@ -9,7 +9,7 @@ export const getOrCreateChat = async (userId, documentId) => {
         return await Chat.findOneAndUpdate(
             filter,
             { $setOnInsert: filter },
-            { upsert: true, new: true }
+            { upsert: true, returnDocument: "after" }
         );
     } catch (error) {
         // Two first messages at the same instant can race. The unique index
